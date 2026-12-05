@@ -1,0 +1,19 @@
+# demo pipeline
+
+name: the demo pipeline
+on: push
+permissions:
+  contents: write
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  APP_NAME: sample_production
+jobs:
+  python_pipeline:
+    env:
+      LOCAL_API: job_level
+    runs-on: ubuntu-latest
+    steps:
+      - name: The demo pipeline
+        run: echo "Demo pipeline"
