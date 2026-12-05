@@ -14,7 +14,7 @@ jobs:
           python-version: '3.12'
 
       - name: Run test
-        run: python -m unittest discover -s tests -p "*.py" -v
+        run:  python -m unittest discover -s tests -p "test_*.py" -v
         
         
         
