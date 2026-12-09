@@ -1,6 +1,8 @@
 #expressions
 name: expression demo
 on: push
+env:
+  APP_NAME: demo-app
 jobs:
   demo:
     runs-on: ubuntu-slim
@@ -13,3 +15,14 @@ jobs:
       - name: run only if main
         if: "${{ github.ref == 'refs/heads/main' }}"
         run: echo "Main branch only"
+
+#context
+   context:
+     runs-on: ubuntu-latest
+     steps: 
+       - name: Display github and context
+         run: | 
+           echo "Repository: ${{ github.repository }}"
+           echo "Branch: ${{ github.ref_name }}"
+           echo "APP: $APP_NAME"
+           
