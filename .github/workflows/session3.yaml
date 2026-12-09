@@ -1,28 +1,32 @@
-#expressions
-name: expression demo
+
+name: Expressions and Context Demo
+
 on: push
+
 env:
   APP_NAME: demo-app
+
 jobs:
-  demo:
-    runs-on: ubuntu-slim
+  expressions:
+    runs-on: ubuntu-latest
+
     steps:
-      - name: show event and branch
+      - name: Show event and branch
         run: |
           echo "Event: ${{ github.event_name }}"
           echo "Branch: ${{ github.ref_name }}"
           echo "Actor: ${{ github.actor }}"
-      - name: run only if main
-        if: "${{ github.ref == 'refs/heads/main' }}"
+
+      - name: Run only if main
+        if: github.ref == 'refs/heads/main'
         run: echo "Main branch only"
 
-#context
-   context:
-     runs-on: ubuntu-latest
-     steps: 
-       - name: Display github and context
-         run: | 
-           echo "Repository: ${{ github.repository }}"
-           echo "Branch: ${{ github.ref_name }}"
-           echo "APP: $APP_NAME"
-           
+  context:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display github and context
+        run: |
+          echo "Repository: ${{ github.repository }}"
+          echo "Branch: ${{ github.ref_name }}"
+          echo "APP: $APP_NAME"
