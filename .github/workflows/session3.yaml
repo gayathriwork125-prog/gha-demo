@@ -30,3 +30,16 @@ jobs:
           echo "Repository: ${{ github.repository }}"
           echo "Branch: ${{ github.ref_name }}"
           echo "APP: $APP_NAME"
+      - name: use repo variable
+        env: 
+          DEPLOY_REGION: ${{ vars.DEPLOY_REGION }}
+        run: 'echo "REGION: $DEPLOY_REGIION"'
+      - name: check secret variable
+        env:
+          APP_TOKEN: ${{ secrets.DEMO_API_TOKEN }}
+        run: |
+          if [ -n "$APP_TOKEN" ]; then 
+            echo "API token is configured"
+          else
+            echo "API token is not configured"
+          fi
